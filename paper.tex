@@ -1,0 +1,730 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Tree-cut matroids}\fancyhead[R]{\small Private draft \quad 1.0}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks
+\title{\color{ink}\bfseries Tree-cut matroids from polynomial correlations}
+\author{Akram Younso\\{\small Project director and contact}\\{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}}
+\date{15 December 2026}
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\maketitle
+\begin{abstract}
+Assign one linear factor to each side of each cut edge of a tree.
+Multiplying the factors at each vertex gives polynomials whose pairwise
+signed correlations represent a matroid. We characterize independence
+by two families of inequalities in every characteristic and give an
+exact minimum-cover formula for rank. We construct a minimum-cut
+independence test. Every finite-field representation requires a field
+of size quadratic or larger in the number of vertices and exponential
+in the number of leaves. In contrast a field with $2n-3$ or more
+elements suffices to realize any one specified basis.
+\end{abstract}
+
+\section*{What is being represented?}
+A tree has only $n-1$ cuts obtained by removing a single edge. We ask how
+much information about the $\binom n2$ vertex pairs survives when we
+encode each vertex by one choice of linear factor at each cut and each
+pair by its antisymmetric correlations. One might expect that it suffices
+to count pairs within subtrees. A four-edge example below explains the
+second constraint. Our main result is that these two constraints together
+detect \emph{every} dependency at the generic point.
+
+There are two distinct field questions. One can choose coefficients after
+seeing the desired basis, or insist on a single matrix for all queries.
+A field of linear size works in the first problem. In the second, even
+a path forces quadratic size and trees with linearly many leaves force
+exponential size. We also give a field-free independence algorithm.
+
+\paragraph{Context.}
+The signed row construction comes from a determinant for graceful
+labelings~\cite{transform}. We supply the needed specialization below.
+The polynomial independence theorem of Lovett and the independent work
+of Yildiz and Hassibi~\cite{lovett,yh} concern products specified by root
+sets. They apply directly on a single rectangle after stripping factors.
+For the full family the row is a difference of two products and the
+rectangles overlap. The contraction in Section 3 treats this difficulty.
+The restriction to leaf pairs after contracting internal edges recovers
+the familiar bicircular independence condition~\cite{bic}. Our field
+bounds use known results on colorings of permutations, without requiring
+a particular representation of that restriction.
+
+\paragraph{Statement.}
+
+Fix an auxiliary tree $S$ on $n=m+1\ge2$ vertices. Work over a field with
+independent indeterminates. Give every edge $e$ of $S$ two linear
+factors in $z$, one for each component of $S-e$. Write $L_{e,v}$
+for the factor on the side of vertex $v$, and $L_{e,f}$ for the
+factor on the side containing another edge $f$. Put
+\begin{equation*}
+ X_v(z)=\prod_e L_{e,v}(z),\qquad
+ \mu(X,Y)_d=\sum_{i=0}^{m-d}(X_i Y_{i+d}-X_{i+d}Y_i)
+                       \quad(1\le d\le m),
+\end{equation*}
+using coefficient indices for the two polynomials in the second
+formula. Each unordered pair $ij$ gives a row $\mu(X_i,X_j)$,
+oriented either way. At the specialization $X_i=z^i$ on a path these
+are the signed unit vectors of ordinary lengths.
+
+\textbf{Rank theorem.} There are two types of blocks of pairs.
+
+\par\noindent(1) All pairs in a connected vertex set of $S$.
+\par\noindent(2) All pairs between two disjoint connected vertex sets of $S$.
+
+A block on $s$ vertices costs $s-1$. Over the rational function
+field in the factors, a set $R$ of rows is independent if and only
+if it uses at most the cost of each block inside that block. Its
+rank equals the minimum total cost of blocks covering $R$.
+The result holds in every characteristic. If a family of selected pairs
+contains a dependent subfamily, no choice of the factors in the same
+characteristic can make that subfamily independent. Conversely an
+independent family may lose rank at particular values of the factors.
+This distinction is relevant to the application in Section 6. In particular every forest
+is independent. Only simple pairs are needed since a loop gives zero
+and repeated pairs are dependent.
+
+For clarity, the conditions concern pairs of vertices, which need
+not be edges of $S$. A block contains \emph{every} possible pair of
+the indicated kind. Throughout, connectedness of a vertex set means
+connectedness of its induced subtree in $S$. Block counts refer to
+the selected pairs alone. By generic we mean over the rational function
+field in both coefficients of every linear factor, all algebraically
+independent over the ground field.
+
+The second type really matters. On the auxiliary path $0,1,2,3,4$
+take all four pairs between $\{0,1\}$ and $\{3,4\}$. Every connected
+set passes its test. The four rows have rank three. Indeed an interval
+seeing all four must also see vertex 2. Intervals meeting just one
+vertex on either shore see a forest, and the rectangle itself has cost
+three. Any three of the pairs form a tree on the four endpoints.
+
+\textbf{Proof strategy.} A tight rectangle can be replaced by a particularly
+short double star. This allows identification of adjacent vertices in
+distinct components of a minimal counterexample. In the square case
+one dimension is lost. We recover it by a first-order perturbation,
+separating the crossing terms from the internal terms by reversal.
+The rank formula then follows by combining tight blocks.
+
+
+\section{The row polynomials}
+
+For $u=z+z^{-1}$ the polynomials
+$S_d(u)=(z^{-d}-z^d)/(z^{-1}-z)$ are monic of degree $d-1$. The row
+in this basis is
+\begin{equation*}
+     \sum_d \mu(X,Y)_d S_d(u)
+       =\frac{X(z)Y(1/z)-Y(z)X(1/z)}{z^{-1}-z}.                \tag{1}
+\end{equation*}
+This is also the definition in the smaller dimensions used below.
+A common factor $F$ of $X,Y$ multiplies the row by $F(z)F(1/z)$,
+a polynomial in $u$.
+
+For a connected set $A$ of order $a$, all vertex polynomials in
+$A$ have a common factor from the edges outside $S[A]$. After its
+removal they are the same construction on $S[A]$, of degree $a-1$.
+This proves the upper bound $a-1$ for the first type of block.
+
+For disjoint connected sets $A,B$ of orders $a,b$ write
+$X_i=F_A U_i$ on $A$ and $X_j=F_B V_j$ on $B$ as above. Write
+$W^*(z)=z^r W(1/z)$ for reversal at the indicated bound $r$ on
+the degree, preserving the bound in products. The numerators in (1),
+multiplied by $z^m$, are the difference of the polynomials
+\begin{equation*}
+               F_A F_B^* U_i V_j^*
+\end{equation*}
+and their reversals at $2m$. Thus these rows are images, under a
+common linear map, of $U_i V_j^*$ of degree at most $a+b-2$.
+
+This map is injective at the generic point. Remove the common
+self-reversing product of $L L^*$ from edges outside the minimal
+subtree containing both sets. The remaining fixed multiplier $G$
+in $F_A F_B^*$ has degree $a+b-2+2l$, where $l\ge1$ is the length
+of the joining path. Every internal edge of $A$ or $B$ contributes
+one factor, every joining edge two factors from opposite sides, one
+reversed. Thus $G$ is coprime to $G^*$. If $GW$ equals its reversal,
+$G$ divides $W^*$, impossible for nonzero $W$ of degree at most
+$a+b-2$.
+
+We use the polynomial form of the GM--MDS theorem, for instance
+Lovett, Theorem 1.7~\cite{lovett}. For products
+of $k-1$ distinct factors $z-\lambda$ chosen from a common list of
+independent parameters, linear independence holds when every
+nonempty sublist of $r$ products has at most $k-r$ shared factors.
+Here normalize to monic factors. The roots used on $A$ and $B$
+come from disjoint sets of indeterminates, and reversing the factors
+on $B$ preserves algebraic independence. For a sublist of pairs let
+$A',B'$ be the smallest connected sets containing the respective
+endpoints on their sides. The number of shared factors in $U_i V_j^*$
+is exactly
+\begin{equation*}
+              a-|A'|+b-|B'|.
+\end{equation*}
+An internal edge contributes a shared factor precisely when it is off
+the corresponding smaller subtree. The stated test is therefore the
+block inequality for $A',B'$ with $k=a+b-1$. For example, if the selected endpoints span all of $A$ but only
+one vertex of $B$, the common-factor count is $b-1$ and the predicted
+capacity is $a$. This is precisely the number of available pairs in
+that star. In general the sublist condition is required for every
+sublist, including ones whose two smaller subtrees leave unused
+vertices between the endpoints.
+This proves sufficiency
+\textbf{inside any one block of the second type}, and necessity follows by
+the dimension bound. Singleton cases with $k=1$ are immediate. For
+characteristic zero one may also lift any nonzero polynomial minor
+from a prime field. In the proof below the product assertion before
+applying the reversal difference is also needed.
+
+
+\section{Replacing a tight block}
+
+Call a set of pairs admissible if it passes the two counting tests.
+A block is tight for this set when it contains its cost in members.
+
+We first record a closure fact. If two blocks have some possible
+pair in common, their union is contained in a block on exactly
+the union of their vertex sets. If both are of the first type the
+sets meet. If one is of the first type it meets both sides of the
+other and again the union is connected. For two blocks of the second
+type orient their sides so the shared pair meets corresponding
+sides. Take the two connected unions of corresponding sides. They
+are either disjoint or have connected union, which gives the claim.
+
+In an admissible set we may replace all members of a tight block by
+\textbf{any spanning tree using pairs of that block}, retaining admissibility.
+In fact let another block on $W$ meet this block on $V$ in a possible
+pair. The original members of the other block outside the replaced
+one number at most $|W\cup V|-1-(|V|-1)$ by closure. The new tree
+contributes at most $|W\cap V|-1$ pairs inside the other block.
+This gives the required bound.
+
+Suppose sufficiency fails. Take a counterexample first with the
+fewest vertices of $S$ and then with smallest sum of $S$-distances
+over its pairs. In such an example every tight block has its
+vertices connected by the members inside it, with the possible
+exception of the first-type block consisting of the whole graph.
+
+For a proper connected set the row dimension inside is at most
+its cost, and exactly that for the tight set by induction on its
+order, after the common factor is removed. Replacing the tight set
+by the edges of the induced auxiliary subtree preserves this span
+and admissibility. It strictly shortens the sum unless all edges
+were already those of the subtree.
+
+For a block between $A,B$, let $x\in A,y\in B$ be the ends of the
+shortest joining path. Use the tree joining $x$ to every vertex
+of $B$ and $y$ to every vertex of $A$, counting $xy$ once.
+This preserves the row span by \S{}1. It also minimizes the distance
+sum uniquely. Each joining edge of the auxiliary path contributes
+to every distance. For an edge inside $A$ let $C$ be its far
+component in $A$, away from $x$. At least $|C|$ pairs use it,
+by subtracting the bound for $(A\setminus C)\times B$ from
+tightness. The same holds in $B$. The displayed tree attains
+all these bounds. Equality forces degree one at every nonroot
+on both sides by subtracting child subtree sums, hence forces
+all the pairs at $x,y$. This proves the assertion.
+
+
+\section{Contracting across components}
+
+If $R$ is a forest it is independent. For instance extend it to
+a tree and specialize, for $e=vw$, the factor on the $v$ side to
+$1-\lambda_w z$ and the one on the $w$ side to $1-\lambda_v z$.
+Each $X_v$ then contains exactly the factors indexed by vertices
+other than $v$. We give the short specialization
+argument here, including its normalization for later use. Number the
+vertices from zero. Write $M_i=\prod_{j\ne i}(1-\lambda_j z)$,
+$D_i=1-\lambda_i u+\lambda_i^2$ and
+$U_i=\lambda_i\prod_{k\ne i}D_k$. The formula for $M_i$ holds because
+each edge chooses the endpoint further from $i$. Formula (1) gives
+\begin{equation*}
+ K_{ij}=(\lambda_j-\lambda_i)\prod_{k\ne i,j}D_k,\qquad
+ (1-\lambda_i\lambda_j)K_{ij}=U_j-U_i
+\end{equation*}
+for the polynomial row. The differences have degree at most $m-1$.
+Relative to the rows $U_j-U_0$ for $j>0$, any tree of differences
+uses the reduced incidence matrix, with determinant $\tau=\pm1$ by
+successive leaf elimination. To evaluate the reference star, the
+coefficient determinant of $\prod_{1\le k\le m,k\ne j}D_k$ in rows
+$j=1,\ldots,m$ is
+$\prod_{1\le i<j\le m}(\lambda_j-\lambda_i)(1-\lambda_i\lambda_j)$.
+Indeed for arbitrary $D_i=a_i+b_i u$ the corresponding product
+is $\prod_{i<j}(b_i a_j-b_j a_i)$, as follows by evaluating each
+row at $-a_i/b_i$ and dividing the diagonal determinant by the
+Vandermonde determinant at these points. The resulting identity is
+polynomial. Restoring the factors at vertex zero and dividing out
+the tree factors gives
+\begin{equation*}
+ \det K_T=\tau(T)\Delta(\lambda)
+   \prod_{i<j,\ ij\notin T}(1-\lambda_i\lambda_j),\qquad
+ \Delta(\lambda)=\prod_{i<j}(\lambda_j-\lambda_i).
+\end{equation*}
+This is nonzero in every characteristic. The same row computation
+also explains why cycles vanish in this specialization even though
+some of them are independent generically.
+
+Thus the counterexample has a cycle and, with at most $m$ pairs,
+is disconnected. There is an edge $e=vw$ of $S$ across different
+components of $R$. Identify $v,w$, obtaining $S'=S/e$. No loop or
+parallel pair is created in $R$ because $v,w$ lie in different
+components. A block after identification lifts to the same type
+before it, expanding the identified vertex if present. In that case
+its cost increases by one. It could have been tight before the
+identification only if it was the whole first-type block, by \S{}2.
+Indeed every expanded block of
+the stated types contains both $v,w$, and a connected graph of selected
+members on it would join their components. A block avoiding the merged
+vertex has unchanged cost. Consequently if $|R|<m$ the contracted list is admissible, and if
+$|R|=m$ it is admissible after deleting \textbf{any} one pair.
+
+Let $Y_i$ be the vertex polynomials for $S'$, using $Y_v=Y_w$ for
+the two original names. Put $F=1-cz$, with $c$ a fresh variable.
+Taking both factors of $e$ equal to $F$ makes all $X_i=F Y_i$.
+When $|R|<m$ the rows are independent by induction and multiplication
+by $F(z)F(1/z)$. A specialization cannot increase generic rank.
+
+Suppose $|R|=m$. Write $A,B$ for the components of $S-e$ and
+change the factor on $B$ to $F+\epsilon z$. At zero the row
+polynomials are all multiples of $1+c^2-cu$ in degrees at most
+$m-1$. Use $m-1$ linear coordinates on that subspace, dividing
+by $1+c^2-cu$ and taking the coefficients in the smaller basis.
+Extend those coordinates to the whole space and append evaluation
+at $u=c+1/c$ as last coordinate. This gives an invertible linear
+change independent of $\epsilon$.
+
+Only the derivative of the last column contributes to the coefficient
+of $\epsilon$ in the determinant. At $z=c$ the derivative in (1)
+is zero for pairs within $A$. Within $B$ it equals
+$Y_i(c)Y_j(1/c)-Y_j(c)Y_i(1/c)$ because both ends vary.
+For $i\in A,j\in B$ in this orientation it is
+\begin{equation*}
+                  Y_i(c)Y_j(1/c).
+\end{equation*}
+Indeed $F(1/c)=0$ and $F(c)c^{-1}=c^{-1}-c$. Its cofactor is, up to
+sign, the smaller determinant after deleting $ij$, independent of $c$
+and nonzero by induction. At least one pair crosses, since the two
+first-type bounds inside $A,B$ sum to $m-1$.
+
+The functions $Y_i(c)Y_j(1/c)$ for the crossing pairs are linearly
+independent over the field of the parameters of $S'$. To see this,
+strip off the common factors from the other component in each of
+$Y_i,Y_j$. The resulting products are precisely the two-side products
+of \S{}1 evaluated at the indeterminate $c$, up to a common power of $c$.
+The internal factors of $A$ and $B$ remain independent even though
+$v,w$ were identified. The second-type tests for the original
+crossing pairs supply all the required inequalities. In particular the sum of the crossing contributions
+is nonzero.
+
+It remains to exclude cancellation with the internal contributions
+from $B$. This last point is essential. For example even
+though the factor $F$ vanishes at $1/c$, a pair inside $B$ varies at
+both ends and can have a nonzero first variation. Each of the latter is antisymmetric under $c\mapsto 1/c$
+and vanishes at $c=1$. The sum of the crossing contributions has
+the form $c^{-(m-1)}GW$ with $G$ the product of the fixed factors
+on $B$ facing $A$ and the reversals of the fixed factors on $A$
+facing $B$. Thus $G,W$ have degree bound $m-1$, $G$ has exact
+degree $m-1$, and $G,G^*$ are coprime. If $GW=-G^*W^*$, then
+$G$ divides $W^*$, forcing $W$ to be a nonzero scalar times $G^*$.
+But $GG^*$ does not vanish at $1$. This argument works also in
+characteristic two. The coefficient of $\epsilon$ therefore cannot
+vanish. This contradicts the choice of counterexample and finishes
+sufficiency.
+
+
+\section{The rank formula}
+
+Take a maximal independent subset $I$ of $R$. Each pair of $R$
+outside $I$ belongs to a tight block for $I$, since adding it
+would violate a count. Each pair of $I$ itself lies in a tight
+block consisting of that single pair. Two tight blocks sharing
+a member of $I$ can be merged to a tight block. Indeed the common
+members number at most the size of the vertex intersection minus
+one. To verify this bound, for two connected blocks take their
+connected intersection. For a connected block and a rectangle
+take the rectangle on the two intersections. For two rectangles
+match sides according to the common member. Both opposite cross
+intersections cannot be nonempty, since two disjoint connected
+sets cannot both meet both sides of another disjoint connected
+pair in a tree. Each would contain the shortest path between the
+latter sides. So all common pairs are in the rectangle on the
+corresponding intersections. In all cases the bound follows.
+By \S{}2 the union is covered by a block on the union of vertices,
+and the two tight counts force that block to be tight.
+
+Merge until each member of $I$ is covered once. The total cost
+is then $|I|$, whereas any cover must cost at least $|I|$ by
+independence. Each merge reduces the number of blocks and preserves
+coverage, including coverage of pairs outside $I$. This proves the formula, with the empty cover
+permitted for the empty list.
+
+
+\section{Factorization on the auxiliary tree itself}
+
+Put $[L,M]=ad-bc$ and $\langle L,M\rangle=ac-bd$ for
+$L=a+bz,M=c+dz$. Fix orders of the vertices and of the oriented
+edges of $S$. Write $\tau(S)$ for the reduced incidence determinant
+deleting the first vertex, with $+1$ at the head. Write $\det X$
+for the determinant of vertex coefficient rows in increasing powers.
+Then
+\begin{equation*}
+\begin{aligned}
+ \det X&=\pm\prod_{e=vw}[L_{e,v},L_{e,w}]
+                 \prod_{e<f}[L_{e,f},L_{f,e}],\\
+ \det [\mu(X_v,X_w)]_{e=v\to w}
+       &=\tau(S)\det X
+                 \prod_{e<f}\langle L_{e,f},L_{f,e}\rangle.     \end{aligned}\tag{2}
+\end{equation*}
+In the first identity coinciding factors up to scale across the
+same edge make the endpoint rows proportional. For different edges
+coinciding factors on the facing sides give every row a common
+factor, since the two far sides are disjoint. The displayed distinct
+irreducible factors exhaust the total degree.
+
+In the second determinant pull out the bracket on each edge. What
+remains in row $e$ by (1) is the polynomial
+$\prod_{f\ne e}N(L_{f,e})$, where $N(a+bz)=a^2+b^2+ab u$.
+First consider independent linear factors in $u$ in place of each
+$N$. Again coinciding facing factors give a common divisor in
+all rows, including the two omitting one factor each. Their brackets
+exhaust the degree. Substituting $N$ uses
+$[N(L),N(M)]=[L,M]\langle L,M\rangle$.
+
+To justify the degree argument for the second determinant,
+treat the two coefficients of each side factor in $u$ as variables.
+Every row has degree $m-1$ in all these variables together, hence the
+determinant has degree $m(m-1)$. There are $\binom m2$ facing brackets,
+each of degree two. For a fixed pair of edges, each other edge lies
+on a side facing at least one of the pair. Thus specializing the
+two facing factors to be proportional makes every row divisible by
+one common linear factor. The bracket is irreducible, and different
+edge pairs give nonassociate brackets. In the first determinant
+the same count is $2m+2\binom m2=m(m+1)$.
+The constants in the two identities follow from the specialization
+in \S{}3. In that specialization $\det M=\Delta(\lambda)$.
+For instance column $d$ of $M$ is $(-1)^d$ times the elementary
+symmetric function of degree $d$ excluding the row parameter. As a
+polynomial in that parameter with symmetric coefficients it is monic
+of degree $d$, by division of the full generating series. Column
+elimination gives the claimed sign. Every nonedge of $S$ occurs once as the two opposite outer
+vertices of a pair of edges, by taking the first and last edges of
+its path. Thus the brackets in the first identity give the ordinary
+Vandermonde up to sign, and the angle factors in the second are
+exactly the nonedge factors of the all-tree transform.
+
+
+\section{Relevance to integer labels}
+
+The generic criterion lets us change a saturated connected piece to
+the auxiliary tree on it, or a saturated rectangle to a double star,
+without changing its span. For ordinary ranks take $S$ to be a path
+with vertices $0,\ldots,m$ and use the factors $1$ to the left of
+each edge and $z$ to its right. Then $X_i=z^i$, an invertible vertex
+matrix, and independence requires all lengths distinct. In particular
+the generic rank need not survive. On the three-vertex path both
+unit edges together give rank one here. More generally, specializing
+every half-edge factor to $1$ or $z$ gives a monomial at each vertex
+whose exponent changes by at most one along $S$. To get distinct
+exponents the diameter must be $m$, so $S$ must be a path and
+the exponents have to be monotone on it.
+
+The remaining problem is to find a permutation of the prescribed
+tree making this particular specialization retain full rank.
+Generic independence for every permutation does not settle it.
+
+
+\section{A simultaneous polynomial version for leaf distributions}
+
+Here is a related application with a general old basis. Start with
+a tree $H$ on $h\ge2$ vertices and an invertible list $Y_0,\ldots,Y_{h-1}$
+of polynomials of degree at most $h-1$. Write $D_H(Y)$ for the
+determinant of the old rows. Put $m=h+k-1$ with $k\ge1$ and
+\begin{equation*}
+ F(z)=\prod_{j=1}^k(1-a_j z),\quad X_i=FY_i,\quad
+ y=\sum_i t_iY_i,\quad x=Fy.
+\end{equation*}
+After the old rows $\mu(X_i,X_j)$ on $H$, append the $k$ rows
+$\mu(x,Z_j)$ for arbitrary polynomials $Z_j$ of degree at most $m$.
+The resulting determinant is
+\begin{equation*}
+ D_H(Y)\frac{\det[X;Z]}{\det Y}
+        \prod_{i<j}(1-a_i a_j)\prod_{j=1}^k y(a_j).            \tag{3}
+\end{equation*}
+In the product $i<j$ both indices run from $1$ to $k$.
+The stack $[X;Z]$ consists of coefficient rows.
+
+For a generic polynomial $x=x_0\prod_{i=1}^m(1-\lambda_i z)$ write
+$P_m(x)=x_0^{m-1}\prod_{1\le i<j\le m}(1-\lambda_i\lambda_j)$.
+The star specialization of Section 3 gives $\det[\mu(x,V_j)]_{j=1}^m=\det[x;V]P_m(x)$ for arbitrary
+rows $V_j$. Indeed take $V_j=M_j$ and $x=x_0 M_0$
+with $\lambda_0$ a fresh parameter. Both determinants are alternating
+multilinear in the classes of the $V_j$ modulo $x$. Equality on this
+basis of the quotient proves it for all lists. The coefficients of a
+generic $x$ may be treated this way over a splitting field. We will
+only cancel the auxiliary $P$ factors at the generic point. First use $X_1,\ldots,X_{h-1}$ in place of
+the old neighbors, then the $Z_j$. The resulting determinant is
+$t_0\det[X;Z]P_m(x)$. By (1) the old rows all arise from the same
+multiplication by $F(z)F(1/z)$. Replacing the first $h-1$ star
+rows by the desired old rows therefore multiplies it by
+$D_H(Y)/(t_0\det Y\,P_{h-1}(y))$, using the smaller star formula.
+Now
+\begin{equation*}
+ P_m(Fy)=P_{h-1}(y)\prod_{i<j}(1-a_i a_j)\prod_j y(a_j)
+\end{equation*}
+by the factorization of $P_m$. This gives (3), first generically
+and then by polynomial equality after clearing the basis determinant.
+
+Take $Z_j=z^{h-1+j}$, so the determinant ratio is one. If $D_H(Y)$
+is nonzero, varying the $a_j$ over any infinite field gives a full
+span of homogeneous degree-$k$ polynomials in the $t_i$. Indeed
+choose $h$ distinct evaluation points without reciprocal pairs,
+including self-pairs, so that their $h$ evaluation forms are
+independent. Repetitions are now allowed in each $k$-tuple of
+these points. We get every monomial in a basis of forms up to
+a nonzero factor. The old $Y$ can always be chosen by (2).
+For fixed invertible $Y$ with $D_H(Y)\ne0$, even a finite field
+with $\lfloor q/2\rfloor\ge h$ suffices for this spanning argument.
+Indeed take zero and one representative from each two-element orbit
+of inversion on the nonzero elements, omitting the fixed points.
+The number obtained is $(q-1)/2$ for odd $q$ and $q/2$ for even $q$.
+The choice of $Y$ itself can be made using (2) or the specialization
+of Section 3 if necessary over an extension.
+
+This is a polynomial analogue of the
+simultaneous allocation problem. Actual
+placements would require a single distinct rank at each vertex.
+For example if the $Y_i=z^{f(i)}$ give an old graceful order and
+$k=1$, putting $Z_1=z^q$ for $0\le q\le h$ makes (3) equal to
+\begin{equation*}
+                 D_H(Y)\,a_1^{h-q}\sum_i t_i a_1^{f(i)}.
+\end{equation*}
+In particular all parent coefficients are nonzero even with $q$
+fixed. Each old row now uses both the old rank and its successor.
+The determinant allows different incidences of one vertex to select
+different terms. Requiring those choices to agree, with the old
+ranks filling the complement of $q$, would force the specific
+insertion at $q$, which can fail.
+
+
+\section{Field size and algorithms}
+
+For the rest of the paper assume $n\ge4$, set $N=\binom n2$, and
+write $q$ for the size of a finite field. By representation we mean
+any matrix over that field giving precisely the independent sets in
+the rank theorem. In a contraction we quotient the vector space by
+the span of the contracted elements. An independent contracted list
+extends to a basis precisely when the extra vectors project to a basis.
+
+
+\subsection{A quadratic obstruction for every tree}
+
+Every representation over a finite field of order q satisfies
+
+\[q+1\ge\lceil 2(n-1)^2/9\rceil.\]
+
+Indeed take a centroid v (walk into a component larger than half while
+one exists). Its branches have sizes at most $n/2\le 2(n-1)/3$.
+Group them into A and B, each of size between one and two thirds of
+$n-1$. Take a single branch in this range if possible, otherwise accumulate
+branches until the first third is reached. Choose arbitrary spanning
+trees within the two groups in the complete graph, with union F of
+size $n-3$. Adjoin any two distinct pairs between A and B.
+
+On the vertices other than v this is connected and unicyclic. Every
+test involving v passes since a subgraph on t active vertices has
+at most t edges. A connected set avoiding v stays within one group.
+Thus internal tests and rectangles within a group see a forest, and
+rectangles between groups see at most two edges, also a forest.
+Contract F and restrict to the cross pairs. Any two are now a basis,
+giving the uniform minor of rank two on $|A||B|$ elements. Quotienting
+any linear representation by the span of F gives that many distinct
+directions in a plane, which has only $q+1$ directions.
+
+
+\subsection{Almost all pairs survive on a path}
+
+For S the path numbered 0 through $n-1$ we obtain
+
+\[q\ge N-2n+6.\]
+
+Contract all $n-3$ pairs at distance three. Keep every other pair except
+the $n-4$ interior pairs $(i,i+2)$, $1\le i\le n-4$. Any two kept pairs together
+with the contracted set pass every test. An interval of size $s\ge 3$ has
+$s-3$ contracted pairs. Smaller intervals are automatic. Two disjoint
+intervals with total size $s$ have at most three contracted pairs across
+them, since these pairs straddle a common cut. For $s\ge 6$ this suffices.
+For $s=5$ there are at most two by the smaller side. A singleton side is
+automatic. In the remaining two-by-two case, two contracted pairs
+require intervals $[j,j+1]$ and $[j+3,j+4]$. The other two pairs have
+distances two and four, and the former is excluded. Thus the minor is
+uniform on $N-2n+7$ points. This is the exact simplification of this
+contraction. Each omitted interior pair is parallel to its distance-four
+partner by that rectangle, and is a nonloop since adjoining it alone
+passes the same tests.
+
+
+\subsection{An exponential obstruction in the leaf count}
+
+Let $\ell$ be the number of leaves of S and $r=\lfloor \ell/2\rfloor$. Then
+
+\[q-1\ge\chi(\mathcal B_r)=\Omega(1.97^r).\]
+
+Here $\mathcal B_r$ has the $r!$ permutations as vertices.
+Two are adjacent if their relative permutation has a single
+nontrivial cycle. Write $\chi$ for chromatic number. The displayed
+lower bound means a positive absolute constant times $1.97^r$
+as $r$ tends to infinity. We will color these permutations by
+nonzero field elements.
+Contract the tree F of internal edges. The pendant edges are now a
+basis, indexed by leaves. Every leaf pair ij is supported on exactly
+the basis coordinates i,j. Indeed F together with these two pendant
+edges and ij violates the internal test on the nonleaves plus i,j.
+Dropping either pendant edge leaves a forest and hence independence.
+
+Every simple cycle on leaves is independent after contraction.
+For an internal test with $h\ge1$ nonleaf vertices and $t$ leaves,
+at most $h-1$ edges of F and t cycle edges are counted. A test with
+no internal vertices is a singleton. For a rectangle with both sides
+nonsingletons, each contains an internal vertex, and at most one
+tree edge crosses since the sides are connected and disjoint.
+Thus at most $1+t$ edges are counted on at least $2+t$ vertices.
+Singleton sides always pass. In fact the same argument works for
+any pseudoforest on leaves, and the coordinate supports give the
+converse by dimension on each component.
+
+Take two disjoint r-sets of leaves I,J. Normalize the cross vectors
+to $e_i-g_{ij}e_j$ with nonzero gains. Color a bijection from I to J
+by the product of its gains. If two bijections differ on one cycle,
+equal colors would force equal products on its two alternating matchings.
+This makes the cycle rows singular on their support. Indeed the equations
+$x_i=g_{ij} x_j$ propagate a nonzero solution around the cycle exactly
+when the products agree. Thus this is a proper coloring, in all
+characteristics. More explicitly, on the one alternating cycle
+choose a coordinate on the first shore to be one. Propagate across
+successive edges by multiplying or dividing by their nonzero gains.
+The final coordinate equals the starting one precisely when the two
+products agree. The resulting nonzero kernel vector would contradict
+independence because the cycle has as many rows as support columns.
+Off the cycle the common matching factors cancel. Apply the independence bound of
+Coregliano and Jeronimo~\cite{cj} to each
+color class, which has size $O(r!/1.97^r)$. This uses the cycle-labeling connection of
+Kane, Lovett and Rao~\cite{klr}.
+In particular no polynomial field size suffices uniformly over S.
+
+
+\subsection{Specializing a single basis}
+
+There is a useful refinement. For any prescribed family of $b$
+bases a single choice of coefficients realizes all of them if
+$q\ge (2m-1)b$. To see this, regard the determinant of each basis
+as homogeneous separately in the two coefficients of each side factor.
+For one side containing $s$ vertices the degree is the total number
+of endpoints there, counted with multiplicity. There are at most $s-1$
+internal pairs by the first test, so this number is at most
+$m+s-1\le 2m-1$. The product of the $b$ determinants is nonzero and
+has individual homogeneous degrees at most $(2m-1)b$. A nonzero
+binary form of degree $d$ vanishes at at most $d$ projective points.
+Choose one coefficient pair at a time, keeping some nonzero coefficient
+of the remaining polynomial nonzero. There are $q+1$ points available
+at every step. This argument allows a factor with zero constant term.
+
+If all constant terms must be one, $q>2m$ suffices for one basis in the
+cut construction. Normalize the constant term of every linear factor
+to one, which preserves generic rank by row scaling. Each slope has
+degree at most two per row, hence at most $2m$ in the nonzero determinant
+in the given characteristic. Interpolation in each variable gives a
+nonzero evaluation. For all bases simultaneously the same proof with
+their product gives the crude sufficient condition $q>2m\binom Nm$.
+Dependent sets remain dependent by polynomial identities. The quadratic
+lower bounds concern simultaneous representation even outside this
+construction. Closing the gap is open here.
+
+
+\subsection{A deterministic independence oracle}
+
+One can separate all the block inequalities with at most $n+\binom n2$
+minimum cuts. For each root force it and allow any ancestor-closed set
+in S rooted there. For each unordered pair of distinct roots x,y take
+the component at x after deleting the first edge on the x-to-y path
+and the component at y after deleting the last edge. These are disjoint.
+Force both roots and allow ancestor-closed subsets on the respective
+sides. This covers all rectangles by taking their closest vertices.
+Indeed the unique path from one connected shore to the other has
+determined endpoints. Neither shore extends across its first
+outgoing edge. Within its allowed component, containing the root
+and being closed under taking parents is equivalent to connectedness.
+
+Charge one unit per selected vertex and earn one unit per input pair
+internal to the first type of test or crossing the sides in the second.
+Use Picard's closure reduction~\cite{picard}.
+Give each eligible reward node an incoming unit arc from the source
+and implications to both endpoints. Vertices have unit arcs to the sink
+and implications to their parent when present. Implications and arcs
+forcing roots from the source have capacity $N+n+1$. A minimum cut has
+cost equal to the number of eligible rewards minus the maximum net
+gain. Including all vertices and rewards costs at most $n$, so
+no minimum cut severs an implication. On the source side of such
+a cut each chosen vertex costs one and each omitted reward costs one.
+Whenever both endpoints are selected the reward can be taken freely
+and saves a unit. Thus a source side with $s$ vertices and $k$
+eligible pairs selected has gain $k-s$. The off-by-one matters here.
+A nonnegative gain detects exactly a violation. Greedy insertion
+therefore computes rank or a maximum-weight basis without choosing
+any field elements.
+
+
+
+
+\section{Computational checks}
+
+Run \texttt{python verify\_tree\_cut\_rank.py}. The verifier
+works in characteristic $2^{31}-1$ for the main tests. For every
+auxiliary shape of orders two through six it checks all 199,818
+pair sets, comparing row rank to an independent minimum-cost
+cover computation and testing both block inequalities. At order
+seven it tests all 596,904 sets of six pairs on the eleven
+auxiliary shapes. In a separate implementation over the field of
+256 elements it tests all 18,692 sets of $n-1$ pairs through order
+six, taking the maximum over six parameter choices.
+
+There are 108 direct factorization checks of (2) and 220 first-order
+contraction tests, using full determinant interpolation to compare
+the coefficient with the cofactor formula of \S{}3. The internal
+contribution is nonzero in 51 of them. The 432 checks of (3) use
+three characteristics and include singular final matrices.
+
+The second script tests both the block bounds and the projected
+directions of the rank-two minors on 92 shapes through order nine
+and 13 paths through order sixteen. It compares 5,464 oracle answers
+with direct inequalities. It checks supports and permutation colors
+also on stars with up to 16 leaves. These computations use particular
+parameters. The lower bounds for arbitrary representations follow
+from the minor and coloring arguments above.
+
+\section*{Proof status and contributions}
+Akram Younso directed the project. AI agents developed the mathematical
+arguments, wrote the exposition and implemented the checks. No independent
+human verification is claimed. The proofs above are mathematical arguments.
+The accompanying Lean file checks counting steps of the tight-block, contraction and field-size arguments. It does not formalize generic rank or polynomial independence. The executable experiments test finite instances.
+\begin{thebibliography}{99}
+
+\bibitem{transform} A. Younso (project director). \href{https://aixiv.science/abs/aixiv.261213.000026}{A determinant transform for graceful trees and the degrees at the extreme labels}. aiXiv, 2026.
+\bibitem{lovett} S. Lovett. \href{https://arxiv.org/abs/1803.02523}{MDS matrices over small fields. A proof of the GM-MDS conjecture}. 2018, Theorem 1.7.
+\bibitem{yh} H. Yildiz and B. Hassibi. \href{https://arxiv.org/abs/1803.03752}{Optimum Linear Codes with Support Constraints over Small Fields}. 2018.
+\bibitem{bic} \href{https://doi.org/10.1016/0166-218X(91)90001-D}{Representations of bicircular matroids}. Discrete Applied Mathematics 32 (1991), 223--240.
+\bibitem{klr} D. Kane, S. Lovett and S. Rao. \href{https://arxiv.org/abs/1702.05773}{The independence number of the Birkhoff polytope graph, and applications to maximally recoverable codes}. 2017.
+\bibitem{cj} L. Nagami Coregliano and F. Granha Jeronimo. \href{https://arxiv.org/abs/2007.05841}{Tighter Bounds on the Independence Number of the Birkhoff Graph}. 2020.
+\bibitem{picard} J.-C. Picard. \href{https://doi.org/10.1287/mnsc.22.11.1268}{Maximal Closure of a Graph and Applications to Combinatorial Problems}. Management Science 22 (1976), 1268--1272.
+
+\end{thebibliography}
+\section*{Research support}
+We welcome support for continued mathematical research, especially
+access to computational resources for proof search, independent
+verification and formalization. Interested laboratories can contact
+the project director at the address above.
+\end{document}
