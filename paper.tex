@@ -4,14 +4,14 @@
 \definecolor{ink}{HTML}{174965}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Tree-cut matroids}\fancyhead[R]{\small Private draft \quad 1.0}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Tree-cut matroids}\fancyhead[R]{\small Preprint \quad 1.0}\fancyfoot[C]{\thepage}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{3pt}
 \setcounter{tocdepth}{1}
 \allowdisplaybreaks
 \title{\color{ink}\bfseries Tree-cut matroids from polynomial correlations}
 \author{Akram Younso\\{\small Project director and contact}\\{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}}
-\date{15 December 2026}
+\date{16 December 2026}
 \widowpenalty=10000
 \clubpenalty=10000
 \begin{document}
@@ -711,12 +711,17 @@ Akram Younso directed the project. AI agents developed the mathematical
 arguments, wrote the exposition and implemented the checks. No independent
 human verification is claimed. The proofs above are mathematical arguments.
 The accompanying Lean file checks counting steps of the tight-block, contraction and field-size arguments. It does not formalize generic rank or polynomial independence. The executable experiments test finite instances.
+\paragraph{Reproducibility.}
+The \href{https://github.com/Aky-lab/tree-cut-matroids/releases/tag/v1.0}{archived computational supplement, version 1.0},
+contains the verification scripts, instructions and scoped formal checks.
+The manuscript and TeX source are licensed under
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
 \begin{thebibliography}{99}
 
 \bibitem{transform} A. Younso (project director). \href{https://aixiv.science/abs/aixiv.261213.000026}{A determinant transform for graceful trees and the degrees at the extreme labels}. aiXiv, 2026.
 \bibitem{lovett} S. Lovett. \href{https://arxiv.org/abs/1803.02523}{MDS matrices over small fields. A proof of the GM-MDS conjecture}. 2018, Theorem 1.7.
 \bibitem{yh} H. Yildiz and B. Hassibi. \href{https://arxiv.org/abs/1803.03752}{Optimum Linear Codes with Support Constraints over Small Fields}. 2018.
-\bibitem{bic} \href{https://doi.org/10.1016/0166-218X(91)90001-D}{Representations of bicircular matroids}. Discrete Applied Mathematics 32 (1991), 223--240.
+\bibitem{bic} C. R. Coullard, J. G. del Greco and D. K. Wagner. \href{https://doi.org/10.1016/0166-218X(91)90001-D}{Representations of bicircular matroids}. Discrete Applied Mathematics 32(3) (1991), 223--240.
 \bibitem{klr} D. Kane, S. Lovett and S. Rao. \href{https://arxiv.org/abs/1702.05773}{The independence number of the Birkhoff polytope graph, and applications to maximally recoverable codes}. 2017.
 \bibitem{cj} L. Nagami Coregliano and F. Granha Jeronimo. \href{https://arxiv.org/abs/2007.05841}{Tighter Bounds on the Independence Number of the Birkhoff Graph}. 2020.
 \bibitem{picard} J.-C. Picard. \href{https://doi.org/10.1287/mnsc.22.11.1268}{Maximal Closure of a Graph and Applications to Combinatorial Problems}. Management Science 22 (1976), 1268--1272.
